@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeBank Online Banking - Secure Customer Verification Portal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f3f5f8;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Educational Simulation Banner */
+    .edu-banner {
+      background-color: #1e293b;
+      color: #f8fafc;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 13px;
+      letter-spacing: 0.2px;
+    }
+
+    /* Fake Browser Bar for Demonstration */
+    .browser-bar {
+      background-color: #e2e8f0;
+      padding: 10px 20px;
+      border-bottom: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .url-box {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: #334155;
+      flex: 1;
+      max-width: 600px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .url-box span.lock {
+      color: #16a34a;
+      font-weight: bold;
+    }
+
+    /* Bank Header */
+    .header {
+      background-color: #0f2c59;
+      color: #ffffff;
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background-color: #ffffff;
+      color: #0f2c59;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand-text h1 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    /* Main Card */
+    .main-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 10px 25px rgba(15, 44, 89, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    .alert-box {
+      background-color: #fffbeb;
+      border-left: 4px solid #d97706;
+      color: #92400e;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: #0f2c59;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background-color: #0f2c59;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-submit:hover {
+      background-color: #163d7a;
+    }
+
+    /* Educational Feedback Box (shown on submit) */
+    .simulation-result {
+      display: none;
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 8px;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .simulation-result strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 13px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      background-color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="edu-banner">
+    Educational Cybersecurity Awareness Simulation (TM260 TMA - Question 1) — No data is collected or transmitted.
+  </div>
+
+  <div class="browser-bar">
+    <div class="url-box">
+      <span class="lock">🔒</span>
+      <span>https://safebank-verify.example</span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="brand">
+      <div class="logo-icon">SB</div>
+      <div class="brand-text">
+        <h1>SafeBank Online Banking</h1>
+        <p>Secure Customer Verification Portal</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="card">
+      <div class="alert-box">
+        <strong>Notice:</strong> Unusual login activity was detected. Please confirm your details within 2 hours to unlock your checking account.
+      </div>
+
+      <form id="phishingDemoForm">
+        <div class="form-group">
+          <label for="accountNumber">Checking Account Number</label>
+          <input
+            type="text"
+            id="accountNumber"
+            placeholder="e.g., 0000-0000-0000 (Demo Only)"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="pinCode">4-Digit ATM/Debit PIN</label>
+          <input
+            type="password"
+            id="pinCode"
+            maxlength="4"
+            placeholder="••••"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-submit">Verify &amp; Restore Access</button>
+      </form>
+
+      <div id="simulationResult" class="simulation-result">
+        <strong>⚠ Phishing Simulation Alert (Educational Demo)</strong>
+        In a real smishing attack, submitting this form would expose your checking account number and PIN to attackers. Notice the red flags: urgent threat of suspension, suspicious domain (<code>safebank-verify.example</code>), and a request for a 4-digit ATM PIN—which legitimate banks never ask you to verify via an SMS link.
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; SafeBank | Privacy | Security | Help
+  </footer>
+
+  <script>
+    document.getElementById("phishingDemoForm").addEventListener("submit", function (event) {
+      event.preventDefault(); // Prevents any form submission or data transmission
+      document.getElementById("simulationResult").style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
